@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-mock-lab"
+version = "1.0.0"
+description = "Mock API server + contract-testing lab built from scratch (Python stdlib only)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+api-mock-lab = "api_mock_lab.cli:main"
+
+[tool.setuptools]
+packages = ["api_mock_lab"]

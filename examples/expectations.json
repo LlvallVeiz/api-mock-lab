@@ -1,0 +1,17 @@
+[
+  {
+    "at_least": 1,
+    "route": "get-user"
+  },
+  {
+    "body_subset": {
+      "name": "Ada"
+    },
+    "route": "create-user",
+    "times": 1
+  },
+  {
+    "at_least": 3,
+    "route": "flaky-job"
+  }
+]

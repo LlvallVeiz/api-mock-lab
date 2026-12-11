@@ -1,0 +1,140 @@
+{
+  "routes": [
+    {
+      "id": "health",
+      "method": "GET",
+      "path": "/health",
+      "response": {
+        "body": {
+          "at": "{{now}}",
+          "ok": true
+        },
+        "status": 200
+      }
+    },
+    {
+      "id": "get-user",
+      "method": "GET",
+      "path": "/users/{id}",
+      "response": {
+        "body": {
+          "id": "{{id}}",
+          "name": "user-{{id}}",
+          "verbose": "{{query.verbose}}"
+        },
+        "headers": {
+          "x-request-id": "{{uuid}}"
+        },
+        "status": 200
+      }
+    },
+    {
+      "id": "get-current-user",
+      "method": "GET",
+      "path": "/users/me",
+      "response": {
+        "body": {
+          "id": "me",
+          "name": "Current User"
+        },
+        "status": 200
+      }
+    },
+    {
+      "body": {
+        "subset": {
+          "name": "Ada"
+        }
+      },
+      "id": "create-user",
+      "method": "POST",
+      "path": "/users",
+      "response": {
+        "body": {
+          "age": "{{body.age}}",
+          "created": "{{body.name}}"
+        },
+        "status": 201
+      }
+    },
+    {
+      "id": "flaky-job",
+      "method": "GET",
+      "path": "/jobs/{job_id}",
+      "scenario": {
+        "mode": "repeat_last",
+        "responses": [
+          {
+            "body": {
+              "job": "{{job_id}}",
+              "state": "pending"
+            },
+            "status": 202
+          },
+          {
+            "body": {
+              "job": "{{job_id}}",
+              "state": "running"
+            },
+            "status": 202
+          },
+          {
+            "body": {
+              "job": "{{job_id}}",
+              "state": "done"
+            },
+            "status": 200
+          }
+        ]
+      }
+    },
+    {
+      "id": "slow-report",
+      "latency": {
+        "max_ms": 60,
+        "min_ms": 20,
+        "seed": 7
+      },
+      "method": "GET",
+      "path": "/reports/slow",
+      "response": {
+        "body": {
+          "report": "slow"
+        },
+        "status": 200
+      }
+    },
+    {
+      "fault": {
+        "error_rate": 0.5,
+        "seed": 42
+      },
+      "id": "unreliable",
+      "method": "GET",
+      "path": "/unreliable",
+      "response": {
+        "body": {
+          "ok": true
+        },
+        "status": 200
+      }
+    },
+    {
+      "headers": {
+        "x-tenant": "acme"
+      },
+      "id": "tenant-only",
+      "method": "GET",
+      "path": "/tenant/data",
+      "query": {
+        "format": "json"
+      },
+      "response": {
+        "body": {
+          "tenant": "{{header.x-tenant}}"
+        },
+        "status": 200
+      }
+    }
+  ]
+}
